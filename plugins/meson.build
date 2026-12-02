@@ -8,6 +8,7 @@ plugin_libs = [
 ]
 
 subdir('core')
+subdir('quartz')
 subdir('dpkg')
 subdir('dummy')
 subdir('fedora-langpacks')

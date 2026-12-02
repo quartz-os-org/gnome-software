@@ -1251,7 +1251,11 @@ gs_application_startup (GApplication *application)
 		plugin_allowlist = g_strsplit (tmp, ",", -1);
 
 	app->plugin_loader = gs_plugin_loader_new (g_application_get_dbus_connection (application), NULL);
-	if (g_file_test (LOCALPLUGINDIR, G_FILE_TEST_EXISTS))
+	/* A gem supplies plugins from its verified, extracted payload. */
+	const gchar *bundle_plugins = g_getenv ("QUARTZ_SOFTWARE_PLUGIN_DIR");
+	if (bundle_plugins != NULL && g_path_is_absolute (bundle_plugins))
+		gs_plugin_loader_add_location (app->plugin_loader, bundle_plugins);
+	else if (g_file_test (LOCALPLUGINDIR, G_FILE_TEST_EXISTS))
 		gs_plugin_loader_add_location (app->plugin_loader, LOCALPLUGINDIR);
 
 	gs_shell_search_provider_setup (app->search_provider, app->plugin_loader);
