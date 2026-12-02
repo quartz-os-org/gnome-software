@@ -26,7 +26,7 @@
 #define N_TILES 12
 
 /* Even when asking for N_TILES apps, the curated apps can be less than N_TILES */
-#define MIN_CURATED_APPS 6
+#define MIN_CURATED_APPS 1
 
 /* Show all apps in the overview page when there are less than these apps */
 #define MIN_CATEGORIES_APPS 100
@@ -173,9 +173,8 @@ gs_overview_page_get_curated_cb (GObject *source_object,
 
 	g_assert (gs_app_list_length (list) >= MIN_CURATED_APPS && gs_app_list_length (list) <= N_TILES);
 
-	/* Ensure as it has 2 and 3 as factors, so it will form an even
-	 * 2-column and 3-column layout. */
-	while (gs_app_list_length (list) > 0 &&
+	/* Keep small catalogs visible. Trim larger sets to complete rows. */
+	while (gs_app_list_length (list) >= 6 &&
 	       ((gs_app_list_length (list) % 3) != 0 ||
 		(gs_app_list_length (list) % 2) != 0)) {
 		/* Remove the last app from the list */
